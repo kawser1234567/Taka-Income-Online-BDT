@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Taka Income BDT</title>
+
+    <script src='//libtl.com/sdk.js' data-zone='10486989' data-sdk='show_10486989'></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ফন্ট ফ্যামিলি আপডেট */
+        body { 
+            font-family: 'Hind Siliguri', 'Inter', sans-serif; 
+            background-color: #121212; 
+            color: #ffffff; 
+            -webkit-font-smoothing: antialiased;
+        }
+        .card-bg { background-color: #1e1e1e; }
+        .text-accent { color: #22c55e; }
+        .btn-accent { background-color: #22c55e; color: #121212; font-weight: bold; }
+        .input-field { background-color: #2c2c2c; border: 1px solid #444; color: white; }
+        .main-page { display: none; }
+        .main-page.active { display: flex; flex-direction: column; min-height: 100vh; }
+        .sub-page { display: none; }
+        .sub-page.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body class="max-w-md mx-auto">
+    <div id="loader" class="fixed inset-0 bg-[#121212] flex items-center justify-center z-50">
+        <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#22c55e]"></div>
+    </div>
+
+    <div id="auth-section" class="p-6 justify-center main-page">
+        <h1 class="text-4xl font-bold text-center mb-2 text-accent">Taka Income BDT</h1>
+        <div id="auth-container" class="mt-8">
+            <div id="login-view">
+                <input id="login-email" type="email" placeholder="ইমেইল (Email)" class="w-full p-4 rounded-lg input-field mb-4">
+                <input id="login-password" type="password" placeholder="পাসওয়ার্ড (Password)" class="w-full p-4 rounded-lg input-field mb-4">
+                <button id="login-btn" class="w-full p-4 rounded-lg btn-accent mb-4">লগইন করুন</button>
+                <p class="text-center text-gray-400">Account নেই? <a href="#" id="show-signup" class="text-accent font-bold">Sign Up</a></p>
+            </div>
+            <div id="signup-view" class="hidden">
+                <input id="signup-name" type="text" placeholder="পুরো নাম (Full Name)" class="w-full p-4 rounded-lg input-field mb-4">
+                <input id="signup-email" type="email" placeholder="ইমেইল (Email)" class="w-full p-4 rounded-lg input-field mb-4">
+                <input id="signup-password" type="password" placeholder="পাসওয়ার্ড (Password)" class="w-full p-4 rounded-lg input-field mb-4">
+                <input id="signup-refer" type="text" placeholder="রেফার কোড (ঐচ্ছিক)" class="w-full p-4 rounded-lg input-field mb-4">
+                <button id="signup-btn" class="w-full p-4 rounded-lg btn-accent mb-4">একাউন্ট তৈরি করুন</button>
+                <p class="text-center text-gray-400">Account আছে? <a href="#" id="show-login" class="text-accent font-bold">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-container" class="main-page">
+        <header class="p-4 flex justify-between items-center bg-[#1e1e1e] sticky top-0 z-10">
+            <h1 class="text-xl font-bold">Taka Income BDT</h1>
+            <i data-lucide="user" class="w-6 h-6 cursor-pointer" id="header-profile-icon"></i>
+        </header>
+
+        <main class="flex-grow p-4">
+            <div id="home-page" class="sub-page active">
+                <div class="card-bg p-6 rounded-2xl mb-6">
+                    <p class="text-gray-400 text-sm">বর্তমান ব্যালেন্স</p>
+                    <p class="text-4xl font-bold text-accent"><span id="coin-balance">0</span> BDT</p>
+                </div>
+                <div class="bg-blue-900/20 p-3 rounded-lg mb-4 text-blue-300 text-sm border border-blue-800">
+                    📢 আজকের অ্যাড: <span id="ads-count-ui">0</span>/15 (প্রতি অ্যাডে ১ মিনিট গ্যাপ)
+                </div>
+                <button id="claim-ad-btn" class="w-full bg-green-600 p-6 rounded-2xl text-white font-bold flex justify-between items-center mb-4">
+                    <span>📺 Watch & Earn</span>
+                    <span class="bg-black/30 px-3 py-1 rounded-full text-xs">8 BDT</span>
+                </button>
+                <button id="tg-join-btn" class="w-full bg-[#0088cc] p-6 rounded-2xl text-white font-bold flex justify-between items-center shadow-lg transition-all active:scale-95">
+                    <span class="flex items-center"><i data-lucide="send" class="w-5 h-5 mr-2"></i> Join Telegram</span>
+                    <span id="tg-status-label" class="bg-black/30 px-3 py-1 rounded-full text-xs">20 BDT</span>
+                </button>
+            </div>
+
+            <div id="refer-page" class="sub-page">
+                <h2 class="text-2xl font-bold mb-4 text-center">Refer & Earn</h2>
+                <div class="card-bg p-6 rounded-2xl text-center mb-6">
+                    <i data-lucide="gift" class="w-12 h-12 mx-auto text-accent mb-4"></i>
+                    <p class="text-gray-300 mb-4">প্রতি সফল রেফারে জিতে নিন <span class="text-accent font-bold">৩৫ টাকা</span>!</p>
+                    <div class="p-4 bg-gray-800 rounded-lg border border-dashed border-gray-600">
+                        <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">আপনার রেফার কোড</p>
+                        <p id="refer-code-display" class="text-2xl font-mono font-bold text-accent">---</p>
+                    </div>
+                    <button id="copy-refer-btn" class="mt-4 text-sm text-gray-400 flex items-center justify-center w-full">
+                        <i data-lucide="copy" class="w-4 h-4 mr-2"></i> কোড কপি করুন
+                    </button>
+                </div>
+                <div class="card-bg p-4 rounded-xl flex justify-between items-center">
+                    <span>মোট সফল রেফার:</span>
+                    <span id="refer-count-display" class="text-accent font-bold text-xl">0</span>
+                </div>
+            </div>
+
+            <div id="wallet-page" class="sub-page">
+                <h2 class="text-2xl font-bold mb-4">টাকা উত্তোলন (Withdraw)</h2>
+                <div class="bg-red-900/20 p-4 rounded-lg border border-red-500/40 text-xs mb-4">
+                    <b>⚠️ উইথড্র শর্তাবলী:</b> <br>
+                    ১. ন্যূনতম ১৫০০ টাকা ব্যালেন্স থাকতে হবে। <br>
+                    ২. ন্যূনতম ১৫ জন রেফারেল থাকতে হবে।
+                </div>
+                <div class="card-bg p-4 rounded-xl space-y-4">
+                    <input id="withdraw-amount" type="number" placeholder="পরিমাণ (Min 1500)" class="w-full p-3 rounded-lg input-field">
+                    <div class="flex gap-2">
+                        <button class="method-btn flex-1 p-2 rounded border border-gray-600 text-sm" data-method="bKash">bKash</button>
+                        <button class="method-btn flex-1 p-2 rounded border border-gray-600 text-sm" data-method="Nagad">Nagad</button>
+                    </div>
+                    <input id="withdraw-account" type="text" placeholder="বিকাশ বা নগদ নাম্বার দিন" class="w-full p-3 rounded-lg input-field">
+                    <button id="withdraw-btn" class="w-full p-4 rounded-lg btn-accent">উত্তোলনের রিকোয়েস্ট পাঠান</button>
+                </div>
+            </div>
+
+            <div id="profile-page" class="sub-page">
+                <div class="text-center py-10">
+                    <div class="w-20 h-20 bg-accent rounded-full mx-auto mb-4 flex items-center justify-center text-black text-3xl font-bold" id="profile-initial">U</div>
+                    <h2 id="profile-name" class="text-2xl font-bold">User Name</h2>
+                    <p id="profile-email" class="text-gray-400 mb-6">email@example.com</p>
+                    <button id="logout-btn" class="mt-10 w-full p-4 rounded-lg bg-red-600 font-bold text-white">লগআউট</button>
+                </div>
+            </div>
+        </main>
+
+        <nav class="grid grid-cols-4 p-2 bg-[#1e1e1e] border-t border-gray-800 sticky bottom-0">
+            <button id="nav-home" class="flex flex-col items-center py-2"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[10px] mt-1">Home</span></button>
+            <button id="nav-refer" class="flex flex-col items-center py-2"><i data-lucide="share-2" class="w-5 h-5"></i><span class="text-[10px] mt-1">Refer</span></button>
+            <button id="nav-wallet" class="flex flex-col items-center py-2"><i data-lucide="wallet" class="w-5 h-5"></i><span class="text-[10px] mt-1">Wallet</span></button>
+            <button id="nav-profile" class="flex flex-col items-center py-2"><i data-lucide="user" class="w-5 h-5"></i><span class="text-[10px] mt-1">Profile</span></button>
+        </nav>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, serverTimestamp, query, where, getDocs } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAchqKwEm1CXRG1f7PAKB3URFtRi8MUTdo",
+            authDomain: "taka-income-bdt-bot.firebaseapp.com",
+            projectId: "taka-income-bdt-bot",
+            storageBucket: "taka-income-bdt-bot.firebasestorage.app",
+            messagingSenderId: "881468433801",
+            appId: "1:881468433801:web:8364f0c8fc4a04b6a7ed58"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let currentUser = null;
+        let userData = {};
+        let selectedMethod = null;
+
+        function navigateTo(id) {
+            document.querySelectorAll('.sub-page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('text-accent'));
+            if(id === 'home-page') document.getElementById('nav-home').classList.add('text-accent');
+            if(id === 'refer-page') document.getElementById('nav-refer').classList.add('text-accent');
+            if(id === 'wallet-page') document.getElementById('nav-wallet').classList.add('text-accent');
+            if(id === 'profile-page') document.getElementById('nav-profile').classList.add('text-accent');
+        }
+
+        async function syncData() {
+            if(!currentUser) return;
+            const docRef = doc(db, "users", currentUser.uid);
+            const snap = await getDoc(docRef);
+            if (snap.exists()) {
+                userData = snap.data();
+                const today = new Date().toLocaleDateString();
+                if(userData.lastAdDate !== today) {
+                    userData.adsToday = 0;
+                    await updateDoc(docRef, { adsToday: 0, lastAdDate: today });
+                }
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            if(!currentUser) return;
+            const myRefCode = currentUser.uid.substring(0, 8).toUpperCase();
+            document.getElementById('coin-balance').innerText = userData.balance || 0;
+            document.getElementById('ads-count-ui').innerText = userData.adsToday || 0;
+            document.getElementById('refer-count-display').innerText = userData.referCount || 0;
+            document.getElementById('profile-name').innerText = userData.name || "User";
+            document.getElementById('profile-email').innerText = userData.email;
+            document.getElementById('profile-initial').innerText = (userData.name || "U").charAt(0).toUpperCase();
+            document.getElementById('refer-code-display').innerText = myRefCode;
+
+            if(userData.tgJoined) {
+                document.getElementById('tg-join-btn').classList.add('opacity-50');
+                document.getElementById('tg-status-label').innerText = "Claimed";
+            }
+            lucide.createIcons();
+        }
+
+        // Ads functionality
+        document.getElementById('claim-ad-btn').onclick = async () => {
+            const now = Date.now();
+            if((userData.adsToday || 0) >= 15) return alert("আজকের লিমিট শেষ!");
+            if(now - (userData.lastAdTime || 0) < 60000) return alert("দয়া করে ১ মিনিট অপেক্ষা করুন!");
+
+            if (typeof show_10486989 === 'function') {
+                show_10486989().then(async () => {
+                    const newBal = (userData.balance || 0) + 8;
+                    const newCount = (userData.adsToday || 0) + 1;
+                    await updateDoc(doc(db, "users", currentUser.uid), { balance: newBal, adsToday: newCount, lastAdTime: now });
+                    userData.balance = newBal;
+                    userData.adsToday = newCount;
+                    userData.lastAdTime = now;
+                    updateUI();
+                    alert("অভিনন্দন! আপনি ৮ টাকা পেয়েছেন।");
+                }).catch(() => alert("অ্যাড লোড হতে সমস্যা হয়েছে।"));
+            }
+        };
+
+        // Auth listeners
+        onAuthStateChanged(auth, (user) => {
+            document.getElementById('loader').style.display = 'none';
+            if (user) {
+                currentUser = user;
+                syncData();
+                document.getElementById('auth-section').classList.remove('active');
+                document.getElementById('app-container').classList.add('active');
+                navigateTo('home-page');
+            } else {
+                document.getElementById('app-container').classList.remove('active');
+                document.getElementById('auth-section').classList.add('active');
+            }
+        });
+
+        // Navigation and Click events
+        document.getElementById('nav-home').onclick = () => navigateTo('home-page');
+        document.getElementById('nav-refer').onclick = () => navigateTo('refer-page');
+        document.getElementById('nav-wallet').onclick = () => navigateTo('wallet-page');
+        document.getElementById('nav-profile').onclick = () => navigateTo('profile-page');
+        document.getElementById('show-signup').onclick = () => { document.getElementById('login-view').classList.add('hidden'); document.getElementById('signup-view').classList.remove('hidden'); };
+        document.getElementById('show-login').onclick = () => { document.getElementById('signup-view').classList.add('hidden'); document.getElementById('login-view').classList.remove('hidden'); };
+        document.getElementById('logout-btn').onclick = () => signOut(auth);
+        
+        document.querySelectorAll('.method-btn').forEach(b => b.onclick = () => {
+            selectedMethod = b.dataset.method;
+            document.querySelectorAll('.method-btn').forEach(btn => btn.classList.remove('border-green-500', 'bg-green-500/10'));
+            b.classList.add('border-green-500', 'bg-green-500/10');
+        });
+
+        // Copy Refer Code
+        document.getElementById('copy-refer-btn').onclick = () => {
+            const code = document.getElementById('refer-code-display').innerText;
+            navigator.clipboard.writeText(code).then(() => alert("রেফার কোড কপি হয়েছে!"));
+        };
+
+        // Firebase Auth Actions
+        document.getElementById('signup-btn').onclick = async () => {
+            const n = document.getElementById('signup-name').value;
+            const e = document.getElementById('signup-email').value;
+            const p = document.getElementById('signup-password').value;
+            if(!n || !e || !p) return alert("সব তথ্য দিন!");
+            try {
+                const res = await createUserWithEmailAndPassword(auth, e, p);
+                await setDoc(doc(db, "users", res.user.uid), { uid: res.user.uid, name: n, email: e, balance: 0, referCount: 0, adsToday: 0, tgJoined: false, lastAdDate: new Date().toLocaleDateString() });
+            } catch(err) { alert(err.message); }
+        };
+
+        document.getElementById('login-btn').onclick = async () => {
+            const e = document.getElementById('login-email').value;
+            const p = document.getElementById('login-password').value;
+            try { await signInWithEmailAndPassword(auth, e, p); } catch(err) { alert("লগইন ব্যর্থ হয়েছে!"); }
+        };
+    </script>
+</body>
+</html>
